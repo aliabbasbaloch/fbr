@@ -1,0 +1,47 @@
+Folder PATH listing
+Volume serial number is 2479-334F
+C:.
+|   .env
+|   .env.example
+|   .gitignore
+|   api_settings.php
+|   auth.php
+|   check_auth.php
+|   ERROR_CODES.md
+|   FBR.zip
+|   history.php
+|   index.php
+|   login.php
+|   logout.php
+|   project-structure.txt
+|   push_to_fbr.php
+|   QUICKSTART.md
+|   README.md
+|   setup.bat
+|   submit.php
+|   USAGE_GUIDE.txt
+|   
++---api
+|       config.php
+|       FBRClient.php
+|       
++---assets
+|       custom.css
+|       script.js
+|       style.css
+|       
++---db
+|       Database.php
+|       fbr_invoices.db
+|       schema.sql
+|       
++---lib
+|       PayloadBuilder.php
+|       Validator.php
+|       
+\---views
+        footer.php
+        form.php
+        header.php
+        result.php
+        

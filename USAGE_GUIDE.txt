@@ -1,0 +1,258 @@
+================================================================================
+                    FBR DIGITAL INVOICING SYSTEM
+                         USAGE GUIDE
+================================================================================
+
+WHAT IS THIS SYSTEM?
+--------------------
+This is a web application for creating and submitting digital invoices to 
+Pakistan's Federal Board of Revenue (FBR) PRAL system. It helps businesses 
+generate sales tax invoices and send them to FBR through their official API.
+
+
+PURPOSE
+-------
+1. Create digital invoices according to FBR requirements
+2. Save invoices locally in a database
+3. Submit invoices to FBR API when ready
+4. Track invoice submission history
+5. View success or error responses from FBR
+6. Configure API settings from the web interface
+
+
+WHO SHOULD USE THIS?
+--------------------
+- Businesses registered with FBR for sales tax
+- Companies that need to submit digital invoices to PRAL
+- Accountants managing invoice submissions
+- Developers testing FBR API integration
+
+
+SYSTEM REQUIREMENTS
+-------------------
+- PHP 8.1 or higher
+- SQLite 3 (built into PHP)
+- cURL extension enabled
+- Web browser (Chrome, Firefox, Edge, Safari)
+- Internet connection (for FBR API calls)
+
+
+HOW TO START THE SYSTEM
+------------------------
+1. Open Command Prompt or Terminal
+2. Navigate to the FBR folder:
+   cd C:\xampp\htdocs\FBR
+   
+3. Start PHP server:
+   php -S localhost:8000
+   
+4. Open browser and go to:
+   http://localhost:8000/login.php
+
+
+LOGIN CREDENTIALS
+-----------------
+Username: aliabbascs
+Password: bscsaliabbas
+
+
+HOW TO USE THE SYSTEM
+---------------------
+
+STEP 1: LOGIN
+- Open http://localhost:8000/login.php
+- Enter username and password
+- Click Login button
+
+
+STEP 2: CONFIGURE API SETTINGS (First Time Only)
+- Click "API Settings" in navigation menu
+- Paste your FBR Bearer Token
+- Set API Base URL:
+  * Sandbox: https://esp.fbr.gov.pk:8244/FBR/v1
+  * Production: https://esp.fbr.gov.pk/FBR/v1
+- Enable/disable Debug Mode
+- Click "Save Settings"
+
+
+STEP 3: CREATE AN INVOICE
+- Click "Create Invoice" in navigation
+- Fill in all required fields:
+  
+  a) Invoice Information:
+     - Invoice Type (Sale Invoice or Debit Note)
+     - Invoice Date
+     - Scenario ID (for sandbox testing)
+  
+  b) Seller Information:
+     - Your business name
+     - Your NTN/CNIC number
+     - Province
+     - Address
+  
+  c) Buyer Information:
+     - Buyer's business name
+     - Registration type (Registered/Unregistered)
+     - NTN (if registered)
+     - Province and address
+  
+  d) Invoice Items:
+     - HS Code (product code)
+     - Product description
+     - Quantity and unit of measurement
+     - Sale type and tax rate
+     - Price excluding tax
+     - Sales tax amount
+     - Total value
+
+- Click "Add Another Item" if you have more products
+- Click "Save Invoice Locally" button
+
+
+STEP 4: SUBMIT TO FBR
+- After saving, you'll be redirected to History page
+- Find your invoice in the list
+- You'll see a "Push to FBR" or "Retry" button
+- Click the button to submit to FBR API
+- System will show success or error message
+
+
+STEP 5: VIEW HISTORY
+- Click "History" in navigation menu
+- See all your invoices with status:
+  * Draft (not sent to FBR yet)
+  * Submitted (successfully sent to FBR)
+  * Validation Error (FBR rejected the invoice)
+  * HTTP Error (connection or authentication problem)
+- Click "View Details" to see full invoice information
+- Click "Retry" to resubmit failed invoices
+
+
+UNDERSTANDING INVOICE STATUS
+-----------------------------
+DRAFT: Invoice saved locally, not sent to FBR yet. You can push it anytime.
+
+SUBMITTED: FBR successfully received and accepted the invoice. You'll get 
+an FBR Invoice Number.
+
+VALIDATION ERROR: FBR found problems in your invoice data (wrong format, 
+missing fields, invalid codes, etc.). Check the error message and fix.
+
+HTTP ERROR: Connection problem, wrong bearer token, or API is down. 
+Check your API settings and internet connection.
+
+
+TROUBLESHOOTING
+---------------
+
+Problem: Can't login
+Solution: Check username/password. Make sure you typed correctly.
+
+Problem: Can't save invoice
+Solution: Check that all required fields (*) are filled. Red error messages 
+will tell you what's missing.
+
+Problem: HTTP Error 401
+Solution: Your bearer token is wrong or expired. Get a new token from FBR 
+and update in API Settings.
+
+Problem: Validation Error
+Solution: Read the error message from FBR. Common issues:
+- Wrong HS Code format
+- Invalid NTN/CNIC number
+- Tax calculation mismatch
+- Wrong province name
+- Self-invoicing (seller and buyer same)
+
+Problem: Page not loading
+Solution: Make sure PHP server is running (php -S localhost:8000)
+
+
+IMPORTANT NOTES
+---------------
+1. Keep your Bearer Token secret - don't share it
+2. Test in Sandbox environment first before using Production
+3. Use correct Scenario IDs for sandbox testing (SN001-SN028)
+4. Draft invoices are saved locally until you push them
+5. Once submitted successfully, you can't change the invoice
+6. All dates and amounts must be in correct format
+7. Buyer and Seller NTN cannot be the same (no self-invoicing)
+
+
+SANDBOX TESTING
+---------------
+FBR provides test scenarios to check your invoices:
+
+SN001: Success case (everything correct)
+SN002: Duplicate invoice
+SN003: Invalid seller NTN
+SN004: Invalid buyer NTN
+SN005: Invalid HS Code
+SN006: Tax calculation error
+... and more (see ERROR_CODES.md for full list)
+
+Use these scenarios to test different situations before going live.
+
+
+FILE STRUCTURE
+--------------
+- login.php: Login page
+- index.php: Create invoice form
+- submit.php: Saves invoice locally
+- push_to_fbr.php: Sends invoice to FBR API
+- history.php: View all invoices
+- api_settings.php: Configure FBR API
+- logout.php: Logout from system
+- db/fbr_invoices.db: SQLite database file
+- .env: Configuration file (Bearer token)
+
+
+SECURITY
+--------
+- Login required for all pages
+- Session-based authentication
+- Bearer token stored in .env file
+- SQLite database with proper permissions
+- HTTPS recommended for production use
+
+
+GETTING FBR BEARER TOKEN
+-------------------------
+1. Register your business with FBR PRAL
+2. Request API access from FBR
+3. FBR will provide you a Bearer Token
+4. Copy token and paste in API Settings page
+5. Token may expire - request new one when needed
+
+
+SUPPORT & DOCUMENTATION
+------------------------
+- README.md: Technical setup information
+- QUICKSTART.md: Developer quick start guide
+- ERROR_CODES.md: FBR error codes and solutions
+- FBR PRAL Documentation: Official API docs from FBR
+
+
+BACKUP YOUR DATA
+----------------
+Your invoices are stored in: db/fbr_invoices.db
+Make regular backups of this file to prevent data loss.
+
+
+VERSION INFORMATION
+-------------------
+System Version: 1.0
+PHP Version Required: 8.1+
+Database: SQLite 3
+UI Framework: MDBootstrap 7.1.0
+Icons: Font Awesome 6.5.1
+
+
+LOGOUT
+------
+Always click "Logout" when done to protect your data.
+
+
+================================================================================
+                    END OF USAGE GUIDE
+================================================================================
